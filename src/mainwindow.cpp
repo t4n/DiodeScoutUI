@@ -111,10 +111,10 @@ void MainWindow::onComputePWL()
 // Triggered when the user selects "Export CSV".
 void MainWindow::onExportCSVClicked()
 {
-    QString fileName =
+    QString filename =
         QFileDialog::getSaveFileName(this, "Export CSV", QDir::homePath() + "/dscout.csv", "CSV file (*.csv)");
 
-    if (!fileName.isEmpty())
+    if (!filename.isEmpty())
     {
         // Locale-based CSV formatting
         const bool germanStyle = (QLocale().decimalPoint() == QString(","));
@@ -122,7 +122,7 @@ void MainWindow::onExportCSVClicked()
         const char fieldSeparator = germanStyle ? ';' : ',';
 
         CSVSettings csv(decimalSeparator, fieldSeparator);
-        if (!dataManager_.exportCSV(fileName.toStdString(), csv))
+        if (!dataManager_.exportCSV(filename.toStdU16String(), csv))
             QMessageBox::warning(this, "Error", "CSV export failed.");
     }
 }
@@ -130,12 +130,12 @@ void MainWindow::onExportCSVClicked()
 // Triggered when the user selects "Export Python script".
 void MainWindow::onExportPythonClicked()
 {
-    QString fileName = QFileDialog::getSaveFileName(this, "Export Python script", QDir::homePath() + "/dscout.py",
+    QString filename = QFileDialog::getSaveFileName(this, "Export Python script", QDir::homePath() + "/dscout.py",
         "Python script (*.py)");
 
-    if (!fileName.isEmpty())
+    if (!filename.isEmpty())
     {
-        if (!dataManager_.exportPython(fileName.toStdString()))
+        if (!dataManager_.exportPython(filename.toStdU16String()))
             QMessageBox::warning(this, "Error", "Python export failed.");
     }
 }
@@ -143,10 +143,10 @@ void MainWindow::onExportPythonClicked()
 // Triggered when the user selects "Export PNG".
 void MainWindow::onExportPNGClicked()
 {
-    QString fileName =
+    QString filename =
         QFileDialog::getSaveFileName(this, "Export PNG", QDir::homePath() + "/dscout.png", "PNG file (*.png)");
 
-    if (!fileName.isEmpty())
+    if (!filename.isEmpty())
     {
         QPixmap pixmap(chartView_->size());
         pixmap.fill(Qt::white);
@@ -155,7 +155,7 @@ void MainWindow::onExportPNGClicked()
         chartView_->render(&painter);
         painter.end();
 
-        if (!pixmap.save(fileName, "PNG"))
+        if (!pixmap.save(filename, "PNG"))
             QMessageBox::warning(this, "Error", "PNG export failed.");
     }
 }

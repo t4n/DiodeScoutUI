@@ -15,6 +15,7 @@
 #include <array>
 #include <charconv>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 
 // Returns the number of stored measurement series.
@@ -117,9 +118,10 @@ double MeasurementDataManager::maxCurrent() const noexcept
 }
 
 // Exports all measurement series to CSV; true if successful.
-bool MeasurementDataManager::exportCSV(const std::string &filePath, const CSVSettings &csv) const
+bool MeasurementDataManager::exportCSV(const std::u16string &filename, const CSVSettings &csv) const
 {
-    std::ofstream out(filePath);
+    std::filesystem::path path(filename);
+    std::ofstream out(path);
     if (!out)
         return false;
 
@@ -141,9 +143,10 @@ bool MeasurementDataManager::exportCSV(const std::string &filePath, const CSVSet
 }
 
 // Exports all measurement series to Python; true if successful.
-bool MeasurementDataManager::exportPython(const std::string &filePath) const
+bool MeasurementDataManager::exportPython(const std::u16string &filename) const
 {
-    std::ofstream out(filePath);
+    std::filesystem::path path(filename);
+    std::ofstream out(path);
     if (!out)
         return false;
 

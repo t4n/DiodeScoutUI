@@ -66,10 +66,10 @@ class MeasurementDataManager
     double maxCurrent() const noexcept;
 
     // Exports all measurement series to CSV; true if successful.
-    bool exportCSV(const std::string &filePath, const CSVSettings &csv) const;
+    bool exportCSV(const std::u16string &filename, const CSVSettings &csv) const;
 
     // Exports all measurement series to Python; true if successful.
-    bool exportPython(const std::string &filePath) const;
+    bool exportPython(const std::u16string &filename) const;
 
     // Computes the piecewise-linear diode model; true if successful.
     bool computePWL(double &forwardV, double &seriesR) const;
