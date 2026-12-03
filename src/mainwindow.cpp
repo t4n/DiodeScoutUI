@@ -18,6 +18,7 @@
 #include <QSplineSeries>
 #include <QStatusBar>
 #include <QToolBar>
+#include <cmath>
 
 // Main window constructor.
 MainWindow::MainWindow(QSerialPort &diodeScoutPort) :
