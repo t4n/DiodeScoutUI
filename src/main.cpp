@@ -48,13 +48,13 @@ static bool question(const QString &title, const QString &text)
     // Use a custom dialog instead of QMessageBox::question() because native
     // dialogs have caused rare crashes on macOS when the app is launched
     // from Terminal via "open". Native dialogs are disabled globally now.
-    constexpr int PixmapSize = 48;
+    constexpr int pixmapSize = 48;
     const QIcon appIcon = QApplication::windowIcon();
     QMessageBox msgBox(nullptr);
 
     msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
     msgBox.setDefaultButton(QMessageBox::Yes);
-    msgBox.setIconPixmap(appIcon.pixmap(PixmapSize, PixmapSize));
+    msgBox.setIconPixmap(appIcon.pixmap(pixmapSize, pixmapSize));
     msgBox.setWindowTitle(title);
     msgBox.setText(text);
 
@@ -84,7 +84,7 @@ int main(int argc, char *argv[])
 
     // Establish DiodeScout serial connection
     QSerialPort diodeScoutPort;
-    auto status = DiodeScoutSerialConnector::findAndOpen(diodeScoutPort);
+    const auto status = DiodeScoutSerialConnector::findAndOpen(diodeScoutPort);
 
     if (status != ConnectionStatus::Connected)
     {

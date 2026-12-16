@@ -105,7 +105,7 @@ void MainWindow::onComputePWL()
 
     // Show model parameters in status bar
     const char *fmt = "Forward voltage (turn-on): %.2f V, Effective series resistance: %.2f \u03A9";
-    QString msg = QString::asprintf(fmt, forwardV, seriesR);
+    const QString msg = QString::asprintf(fmt, forwardV, seriesR);
     statusBar()->showMessage(msg);
 }
 
@@ -117,12 +117,13 @@ void MainWindow::onExportCSVClicked()
 
     if (!filename.isEmpty())
     {
-        // Locale-based CSV formatting
         const bool germanStyle = (QLocale().decimalPoint() == QString(","));
+
+        // Locale-based CSV formatting
         const char decimalSeparator = germanStyle ? ',' : '.';
         const char fieldSeparator = germanStyle ? ';' : ',';
-
         CSVSettings csv(decimalSeparator, fieldSeparator);
+
         if (!dataManager_.exportCSV(filename.toStdU16String(), csv))
             QMessageBox::warning(this, "Error", "CSV export failed.");
     }
@@ -295,18 +296,18 @@ void MainWindow::setChartTitleFont()
 // Initializes the main window UI, including toolbar and actions.
 void MainWindow::setupUI()
 {
-    constexpr int ToolBarIconSize = 24;
-    constexpr int ToolBarSpacerSize = ToolBarIconSize * 2 / 3;
+    constexpr int toolBarIconSize = 24;
+    constexpr int toolBarSpacerSize = toolBarIconSize * 2 / 3;
 
     // Toolbar
     auto *toolbar = new QToolBar("Main Toolbar", this);
-    toolbar->setIconSize(QSize(ToolBarIconSize, ToolBarIconSize));
+    toolbar->setIconSize(QSize(toolBarIconSize, toolBarIconSize));
     addToolBar(Qt::TopToolBarArea, toolbar);
 
     auto *spacer1 = new QWidget(toolbar);
     auto *spacer2 = new QWidget(toolbar);
-    spacer1->setFixedSize(ToolBarSpacerSize, ToolBarSpacerSize);
-    spacer2->setFixedSize(ToolBarSpacerSize, ToolBarSpacerSize);
+    spacer1->setFixedSize(toolBarSpacerSize, toolBarSpacerSize);
+    spacer2->setFixedSize(toolBarSpacerSize, toolBarSpacerSize);
 
     restoreViewAct_ = toolbar->addAction(QIcon(":/icons/restoreview.svg"), "Restore default view");
     lightModeAct_ = toolbar->addAction(QIcon(":/icons/lightmode.svg"), "Light mode");

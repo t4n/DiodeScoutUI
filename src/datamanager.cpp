@@ -52,25 +52,25 @@ void MeasurementDataManager::appendSeries(const MeasurementSeries &series)
 // Appends simulated measurement series to the collection.
 void MeasurementDataManager::appendSimulatedSeries()
 {
-    static constexpr std::array Voltage1 = {0.000000, 0.193000, 0.290000, 0.389000, 0.489000, 0.552000, 0.603000,
+    static constexpr std::array voltage1 = {0.000000, 0.193000, 0.290000, 0.389000, 0.489000, 0.552000, 0.603000,
         0.630000, 0.650000, 0.659000, 0.671000, 0.682000, 0.687000, 0.696000, 0.701000, 0.707000, 0.711000, 0.716000,
         0.720000, 0.724000, 0.727000, 0.730000, 0.734000, 0.734000, 0.739000, 0.739000, 0.744000, 0.744000, 0.745000,
         0.748000, 0.749000, 0.753000, 0.753000, 0.754000, 0.758000, 0.758000, 0.758000, 0.761000, 0.763000, 0.763000,
         0.763000, 0.767000, 0.767000, 0.767000, 0.768000, 0.772000, 0.772000, 0.772000, 0.772000, 0.772000};
 
-    static constexpr std::array Current1 = {0.000000, 0.000000, 0.000000, 0.002000, 0.009000, 0.045000, 0.151000,
+    static constexpr std::array current1 = {0.000000, 0.000000, 0.000000, 0.002000, 0.009000, 0.045000, 0.151000,
         0.294000, 0.468000, 0.595000, 0.777000, 0.969000, 1.104000, 1.301000, 1.506000, 1.693000, 1.863000, 2.027000,
         2.214000, 2.403000, 2.636000, 2.818000, 2.984000, 3.190000, 3.373000, 3.540000, 3.748000, 3.935000, 4.068000,
         4.293000, 4.471000, 4.642000, 4.883000, 5.054000, 5.235000, 5.423000, 5.611000, 5.792000, 5.988000, 6.179000,
         6.365000, 6.581000, 6.740000, 6.937000, 7.137000, 7.328000, 7.505000, 7.711000, 7.768000, 7.768000};
 
-    static constexpr std::array Voltage2 = {0.000000, 0.195000, 0.293000, 0.391000, 0.481000, 0.588000, 0.678000,
+    static constexpr std::array voltage2 = {0.000000, 0.195000, 0.293000, 0.391000, 0.481000, 0.588000, 0.678000,
         0.772000, 0.875000, 0.959000, 1.073000, 1.158000, 1.261000, 1.355000, 1.453000, 1.536000, 1.583000, 1.614000,
         1.640000, 1.656000, 1.670000, 1.684000, 1.691000, 1.701000, 1.712000, 1.717000, 1.726000, 1.734000, 1.740000,
         1.746000, 1.754000, 1.757000, 1.764000, 1.769000, 1.774000, 1.779000, 1.786000, 1.789000, 1.796000, 1.802000,
         1.807000, 1.811000, 1.816000, 1.820000, 1.825000, 1.830000, 1.834000, 1.839000, 1.840000, 1.840000};
 
-    static constexpr std::array Current2 = {0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000,
+    static constexpr std::array current2 = {0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000,
         0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.008000, 0.042000, 0.127000, 0.236000,
         0.408000, 0.546000, 0.715000, 0.895000, 1.037000, 1.215000, 1.413000, 1.599000, 1.726000, 1.960000, 2.084000,
         2.267000, 2.495000, 2.626000, 2.799000, 3.022000, 3.203000, 3.371000, 3.572000, 3.718000, 3.902000, 4.108000,
@@ -89,8 +89,8 @@ void MeasurementDataManager::appendSimulatedSeries()
     };
 
     // Append both series
-    addSeries(Voltage1, Current1);
-    addSeries(Voltage2, Current2);
+    addSeries(voltage1, current1);
+    addSeries(voltage2, current2);
 }
 
 // Retrieves the maximum voltage (V) across all series.
@@ -206,8 +206,8 @@ bool MeasurementDataManager::computePWL(double &forwardV, double &seriesR) const
     if (series_.size() != 1)
         return false;
 
-    // Ignore measurement points below 0.5 * maxI (non-conducting diode)
-    const double noiseFloor = 0.1; // mA
+    // Ignore measurement points below 0.5 * maxCurrent (non-conducting diode)
+    constexpr double noiseFloor = 0.1; // mA
     const double threshold = std::max(0.5 * maxCurrent(), noiseFloor);
 
     // Linear least-squares fit: V = Rs * I + Vf where
@@ -223,11 +223,11 @@ bool MeasurementDataManager::computePWL(double &forwardV, double &seriesR) const
         if (p.currentMilliAmp < threshold)
             continue;
 
-        const double I = p.currentMilliAmp * 1e-3; // convert mA to A
-        sumI += I;
+        const double currentAmp = p.currentMilliAmp * 0.001;
+        sumI += currentAmp;
         sumV += p.voltageVolt;
-        sumIV += I * p.voltageVolt;
-        sumII += I * I;
+        sumIV += currentAmp * p.voltageVolt;
+        sumII += currentAmp * currentAmp;
         ++n;
     }
 
@@ -252,10 +252,10 @@ bool MeasurementDataManager::computePWL(double &forwardV, double &seriesR) const
 // Converts a double to a string using the configured decimal separator.
 std::string MeasurementDataManager::formatDouble(double d, char decimalSeparator) const
 {
-    constexpr int BufSize = 64; // generous for typical V/I values
-    char buf[BufSize];
+    constexpr int bufSize = 64; // generous for typical V/I values
+    char buf[bufSize];
 
-    auto result = std::to_chars(buf, buf + BufSize, d, std::chars_format::fixed, 6);
+    auto result = std::to_chars(buf, buf + bufSize, d, std::chars_format::fixed, 6);
     if (result.ec != std::errc())
         return "#ERR";
 

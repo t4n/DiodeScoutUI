@@ -55,7 +55,7 @@ ConnectionStatus DiodeScoutSerialConnector::findAndOpen(QSerialPort &serial)
 
     if (ok && !choice.isEmpty())
     {
-        int index = portNames.indexOf(choice);
+        const int index = portNames.indexOf(choice);
         if (index >= 0)
         {
             serial.close();

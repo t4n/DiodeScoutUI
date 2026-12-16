@@ -26,7 +26,7 @@ ParseResult SerialParser::processReceivedChar(char c)
 {
     if (c == '\n')
     {
-        auto result = handleCompletedLine();
+        const auto result = handleCompletedLine();
         lineBuffer_.clear();
         return result;
     }
@@ -90,7 +90,7 @@ ParseResult SerialParser::extractXYData(std::string_view data)
 
     // Parse voltage (V)
     double x = 0.0;
-    auto retX = std::from_chars(begin, end, x);
+    const auto retX = std::from_chars(begin, end, x);
 
     if (retX.ec != std::errc() || retX.ptr == end || *retX.ptr != ' ')
         return ParseResult::ParseError;
@@ -99,7 +99,7 @@ ParseResult SerialParser::extractXYData(std::string_view data)
 
     // Parse current (mA)
     double y = 0.0;
-    auto retY = std::from_chars(retX.ptr + 1, end, y); // skip delimiter
+    const auto retY = std::from_chars(retX.ptr + 1, end, y); // skip delimiter
 
     if (retY.ec != std::errc() || retY.ptr != end)
         return ParseResult::ParseError;
