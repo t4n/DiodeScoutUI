@@ -69,6 +69,7 @@ class SerialParser
     std::string lineBuffer_;
 
     // Processes a fully received line and updates the parser state.
+    // Unrecognized lines are intentionally ignored in all parser states.
     ParseResult handleCompletedLine();
 
     // Extracts an XY data point and appends it to currentSeries_.

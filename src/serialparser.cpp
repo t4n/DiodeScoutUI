@@ -44,6 +44,7 @@ ParseResult SerialParser::processReceivedChar(char c)
 }
 
 // Processes a fully received line and updates the parser state.
+// Unrecognized lines are intentionally ignored in all parser states.
 ParseResult SerialParser::handleCompletedLine()
 {
     auto result = ParseResult::Nothing; // default return value
