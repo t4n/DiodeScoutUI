@@ -63,6 +63,9 @@ class MainWindow : public QMainWindow
     // Reads all available serial data and forwards it to the SerialParser.
     void onSerialDataReceived();
 
+    // Called when a serial port error occurs.
+    void onSerialError(QSerialPort::SerialPortError error);
+
   private:
     // Active serial port connection to the DiodeScout device.
     QSerialPort &serial_;
@@ -89,7 +92,7 @@ class MainWindow : public QMainWindow
     QAction *removeAllAct_;
     QAction *quitAct_;
 
-    // Rounds a value up to the next 0.5 increment.
+    // Rounds up to the nearest multiple of 0.5, with a minimum of 0.5.
     double roundUpToHalf(double value) const;
 
     // Rebuilds the chart from all stored measurement series.

@@ -15,9 +15,9 @@
 #include <QFileDialog>
 #include <QLineSeries>
 #include <QMessageBox>
-#include <QSplineSeries>
 #include <QStatusBar>
 #include <QToolBar>
+#include <algorithm>
 #include <cmath>
 
 // Main window constructor.
@@ -27,7 +27,7 @@ MainWindow::MainWindow(QSerialPort &diodeScoutPort) :
     // Initialize the main window UI, including toolbar and actions.
     setupUI();
 
-    // Setup data source: Use simulation if no hardware is connected,
+    // Set up data source: Use simulation if no hardware is connected,
     // otherwise initialize serial communication.
     if (!serial_.isOpen())
     {
@@ -37,7 +37,9 @@ MainWindow::MainWindow(QSerialPort &diodeScoutPort) :
     }
     else
     {
-        connect(&serial_, &QSerialPort::readyRead, this, &MainWindow::onSerialDataReceived, Qt::QueuedConnection);
+        connect(&serial_, &QSerialPort::readyRead, this, &MainWindow::onSerialDataReceived);
+        connect(&serial_, &QSerialPort::errorOccurred, this, &MainWindow::onSerialError);
+
         QString prettyName = serial_.portName();
         prettyName.remove("\\\\.\\");
         statusBar()->showMessage(QString("DiodeScout at %1").arg(prettyName));
@@ -219,10 +221,19 @@ void MainWindow::onSerialDataReceived()
     }
 }
 
-// Rounds a value up to the next 0.5 increment.
+// Called when a serial port error occurs.
+void MainWindow::onSerialError(QSerialPort::SerialPortError error)
+{
+    if (error == QSerialPort::ResourceError)
+        statusBar()->showMessage("Serial device disconnected or unavailable");
+    else if (error != QSerialPort::NoError)
+        statusBar()->showMessage("Serial port error: " + serial_.errorString());
+}
+
+// Rounds up to the nearest multiple of 0.5, with a minimum of 0.5.
 double MainWindow::roundUpToHalf(double value) const
 {
-    return std::ceil(value * 2.0) / 2.0;
+    return std::max(0.5, std::ceil(value * 2.0) / 2.0);
 }
 
 // Rebuilds the chart from all stored measurement series.
@@ -239,7 +250,7 @@ void MainWindow::rebuildChart()
     const auto &all = dataManager_.allSeries();
     for (const auto &seriesData : all)
     {
-        auto *line = new QSplineSeries(chart_);
+        auto *line = new QLineSeries(chart_);
         for (const auto &p : seriesData.points())
             line->append(p.voltageVolt, p.currentMilliAmp);
         chart_->addSeries(line);

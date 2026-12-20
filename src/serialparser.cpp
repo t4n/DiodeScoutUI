@@ -35,6 +35,7 @@ ParseResult SerialParser::processReceivedChar(char c)
     {
         // Prevent unbounded buffer growth on malformed input
         lineBuffer_.clear();
+        state_ = ParserState::Idle; // abort current series
         return ParseResult::ParseError;
     }
 

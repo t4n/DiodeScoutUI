@@ -139,7 +139,8 @@ bool MeasurementDataManager::exportCSV(const std::u16string &filename, const CSV
         out << "\n";
     }
 
-    return out.good();
+    out.close();
+    return !out.fail();
 }
 
 // Exports all measurement series to Python; true if successful.
@@ -196,7 +197,8 @@ bool MeasurementDataManager::exportPython(const std::u16string &filename) const
     out << "# plt.savefig('plot.png', dpi=300)\n";
     out << "plt.show()\n";
 
-    return out.good();
+    out.close();
+    return !out.fail();
 }
 
 // Computes the piecewise-linear diode model; true if successful.
