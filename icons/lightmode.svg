@@ -7,7 +7,7 @@
    viewBox="0 0 6.3499999 6.35"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
    sodipodi:docname="lightmode.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -24,13 +24,13 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showgrid="true"
-     inkscape:zoom="21.979125"
-     inkscape:cx="8.667315"
-     inkscape:cy="10.805708"
-     inkscape:window-width="1920"
-     inkscape:window-height="1003"
+     inkscape:zoom="34.416667"
+     inkscape:cx="12"
+     inkscape:cy="12"
+     inkscape:window-width="2560"
+     inkscape:window-height="1029"
      inkscape:window-x="0"
-     inkscape:window-y="0"
+     inkscape:window-y="27"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1">
     <inkscape:grid
@@ -55,21 +55,32 @@
      inkscape:groupmode="layer"
      id="layer1">
     <rect
-       style="fill:#ffffff;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.529;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;fill-opacity:1"
-       id="rect1"
-       width="4.2333331"
-       height="4.7624998"
-       x="1.0583334"
-       y="0.79374993" />
-    <path
-       style="fill:#000000;stroke:#353535;stroke-width:0.397;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
-       d="M 0.79374997,3.1749998 H 5.5562498"
-       id="path4-3-1-5-9-2-6-8"
-       sodipodi:nodetypes="cc" />
-    <path
-       style="fill:#000000;stroke:#353535;stroke-width:0.396875;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
-       d="m 3.1749999,0.52916664 0,5.29166636"
-       id="path4-3-1-5-9-2-6-8-1"
-       sodipodi:nodetypes="cc" />
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.54552;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect1-5"
+       width="1.6403362"
+       height="1.9049191"
+       x="1.0665098"
+       y="0.80192643" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.54552;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect1-5-2"
+       width="1.6403356"
+       height="1.904919"
+       x="3.6431544"
+       y="0.80192649" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.54552;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect1-5-2-7"
+       width="1.6403352"
+       height="1.904919"
+       x="3.6431549"
+       y="3.6431544" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.54552;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect1-5-2-7-6"
+       width="1.6403363"
+       height="1.9049187"
+       x="1.0665097"
+       y="3.6431544" />
   </g>
 </svg>
