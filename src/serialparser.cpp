@@ -31,13 +31,10 @@ ParseResult SerialParser::processReceivedChar(char c)
         return result;
     }
 
-    if (lineBuffer_.size() >= MaxLineLength)
-    {
-        // Prevent unbounded buffer growth on malformed input
-        lineBuffer_.clear();
-        state_ = ParserState::Idle; // abort current series
-        return ParseResult::ParseError;
-    }
+    // MaxLineLength + 1 indicates an overlong line.
+    // Discard further characters until the next newline.
+    if (lineBuffer_.size() > MaxLineLength)
+        return ParseResult::Nothing;
 
     lineBuffer_.push_back(c);
     return ParseResult::Nothing;
@@ -47,13 +44,19 @@ ParseResult SerialParser::processReceivedChar(char c)
 // Unrecognized lines are intentionally ignored in all parser states.
 ParseResult SerialParser::handleCompletedLine()
 {
-    auto result = ParseResult::Nothing; // default return value
+    auto result = ParseResult::Nothing;
+    const bool overlongLine = (lineBuffer_.size() > MaxLineLength);
     const std::string_view line = trim(lineBuffer_);
 
     switch (state_)
     {
     case ParserState::Idle:
-        if (line == "BEGIN")
+        if (overlongLine)
+        {
+            // Reject overlong lines
+            result = ParseResult::ParseError;
+        }
+        else if (line == "BEGIN")
         {
             currentSeries_ = MeasurementSeries{};
             state_ = ParserState::ReceivingSeries;
@@ -61,11 +64,17 @@ ParseResult SerialParser::handleCompletedLine()
         break;
 
     case ParserState::ReceivingSeries:
-        if (line.starts_with("DATA "))
+        if (overlongLine)
+        {
+            // Reject overlong lines and abort the current series
+            result = ParseResult::ParseError;
+            state_ = ParserState::Idle;
+        }
+        else if (line.starts_with("DATA "))
         {
             result = extractXYData(line.substr(5)); // skip "DATA "
             if (result != ParseResult::DataPointAdded)
-                state_ = ParserState::Idle; // format error, abort
+                state_ = ParserState::Idle; // invalid data, abort series
         }
         else if (line == "END")
         {
