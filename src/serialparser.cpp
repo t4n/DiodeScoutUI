@@ -46,7 +46,7 @@ ParseResult SerialParser::handleCompletedLine()
 {
     auto result = ParseResult::Nothing;
     const bool overlongLine = (lineBuffer_.size() > MaxLineLength);
-    const std::string_view line = trim(lineBuffer_);
+    const std::string_view trimmedLine = trim(lineBuffer_);
 
     switch (state_)
     {
@@ -56,7 +56,7 @@ ParseResult SerialParser::handleCompletedLine()
             // Reject overlong lines
             result = ParseResult::ParseError;
         }
-        else if (line == "BEGIN")
+        else if (trimmedLine == "BEGIN")
         {
             currentSeries_ = MeasurementSeries{};
             state_ = ParserState::ReceivingSeries;
@@ -70,19 +70,19 @@ ParseResult SerialParser::handleCompletedLine()
             result = ParseResult::ParseError;
             state_ = ParserState::Idle;
         }
-        else if (line.starts_with("DATA "))
+        else if (trimmedLine.starts_with("DATA "))
         {
-            result = extractXYData(line.substr(5)); // skip "DATA "
+            result = extractXYData(trimmedLine.substr(5)); // skip "DATA "
             if (result != ParseResult::DataPointAdded)
                 state_ = ParserState::Idle; // invalid data, abort series
         }
-        else if (line == "END")
+        else if (trimmedLine == "END")
         {
             if (!currentSeries_.empty())
                 result = ParseResult::SeriesCompleted;
             state_ = ParserState::Idle;
         }
-        else if (line == "BEGIN")
+        else if (trimmedLine == "BEGIN")
         {
             // Resync, discard incomplete series and start fresh
             currentSeries_ = MeasurementSeries{};
