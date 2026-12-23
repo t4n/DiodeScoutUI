@@ -31,10 +31,12 @@ ParseResult SerialParser::processReceivedChar(char c)
         return result;
     }
 
-    // MaxLineLength + 1 indicates an overlong line.
-    // Discard further characters until the next newline.
     if (lineBuffer_.size() > MaxLineLength)
+    {
+        // MaxLineLength + 1 indicates an overlong line.
+        // Discard further characters until the next newline.
         return ParseResult::Nothing;
+    }
 
     lineBuffer_.push_back(c);
     return ParseResult::Nothing;
