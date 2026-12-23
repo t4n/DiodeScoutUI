@@ -21,7 +21,7 @@ struct MeasurementPoint
     double voltageVolt; // x-value
     double currentMilliAmp; // y-value
 
-    // Constructs a MeasurementPoint from voltage and current.
+    // Ensures that all data members are explicitly initialized.
     MeasurementPoint(double voltage, double current) noexcept :
         voltageVolt(voltage),
         currentMilliAmp(current)

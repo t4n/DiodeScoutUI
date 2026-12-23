@@ -19,14 +19,15 @@
 
 // ---------------------------------------------------------------------------
 //  CSVSettings:
-//  Defines formatting rules for CSV export.
+//  Defines the decimal separator for numeric values and the field separator
+//  to be used during CSV export.
 // ---------------------------------------------------------------------------
 struct CSVSettings
 {
     char decimalSeparator;
     char fieldSeparator;
 
-    // Constructs CSVSettings, sets decimal and field separator.
+    // Ensures that all data members are explicitly initialized.
     CSVSettings(char decimalSep, char fieldSep) noexcept :
         decimalSeparator(decimalSep),
         fieldSeparator(fieldSep)
