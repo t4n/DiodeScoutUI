@@ -32,7 +32,8 @@ ConnectionStatus DiodeScoutSerialConnector::findAndOpen(QSerialPort &serial)
 
         if (identification.contains("DIODESCOUT", Qt::CaseInsensitive))
         {
-            serial.close();
+            if (serial.isOpen())
+                serial.close();
             serial.clearError();
 
             if (open(serial, p))
@@ -62,7 +63,8 @@ ConnectionStatus DiodeScoutSerialConnector::findAndOpen(QSerialPort &serial)
         const int index = portNames.indexOf(choice);
         if (index >= 0)
         {
-            serial.close();
+            if (serial.isOpen())
+                serial.close();
             serial.clearError();
 
             if (open(serial, ports.at(index)))
