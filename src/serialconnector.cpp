@@ -46,7 +46,11 @@ ConnectionStatus DiodeScoutSerialConnector::findAndOpen(QSerialPort &serial)
     {
         QString prettyName = p.systemLocation();
         prettyName.remove("\\\\.\\");
-        portNames << prettyName + "   (" + p.description() + ")";
+
+        if (!p.description().isEmpty())
+            portNames << prettyName + "   (" + p.description() + ")";
+        else
+            portNames << prettyName;
     }
 
     bool ok = false;
